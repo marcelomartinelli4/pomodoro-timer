@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomodoro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🍅 Pomodoro</h1>
+      <button id="settingsBtn" class="icon-btn" title="Ajustes" aria-label="Ajustes">⚙</button>
+    </header>
+
+    <nav class="modes" id="modes">
+      <button class="mode-btn active" data-mode="focus">Enfoque</button>
+      <button class="mode-btn" data-mode="short">Descanso corto</button>
+      <button class="mode-btn" data-mode="long">Descanso largo</button>
+    </nav>
+
+    <main>
+      <div class="timer-wrap">
+        <svg class="ring" viewBox="0 0 300 300">
+          <circle class="ring-bg" cx="150" cy="150" r="135"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="135"></circle>
+        </svg>
+        <div class="timer-center">
+          <div id="timeDisplay" class="time">25:00</div>
+          <div id="cycleLabel" class="cycle-label">Sesión 1</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="resetBtn" class="ctrl-btn secondary" aria-label="Reiniciar">↺</button>
+        <button id="startBtn" class="ctrl-btn primary">Iniciar</button>
+        <button id="skipBtn" class="ctrl-btn secondary" aria-label="Saltar">⏭</button>
+      </div>
+    </main>
+
+    <section class="stats">
+      <h2>Hoy</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statSessions">0</div>
+          <div class="stat-label">Pomodoros</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statMinutes">0</div>
+          <div class="stat-label">Minutos enfocados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-label">Racha (días)</div>
+        </div>
+      </div>
+      <div class="week-chart" id="weekChart"></div>
+    </section>
+  </div>
+
+  <div class="modal-overlay" id="settingsOverlay">
+    <div class="modal">
+      <h2>Ajustes</h2>
+      <label>
+        Enfoque (min)
+        <input type="number" id="focusInput" min="1" max="120" value="25">
+      </label>
+      <label>
+        Descanso corto (min)
+        <input type="number" id="shortInput" min="1" max="60" value="5">
+      </label>
+      <label>
+        Descanso largo (min)
+        <input type="number" id="longInput" min="1" max="90" value="15">
+      </label>
+      <label>
+        Pomodoros hasta descanso largo
+        <input type="number" id="cyclesInput" min="1" max="12" value="4">
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="autoStartInput">
+        Auto-iniciar siguiente sesión
+      </label>
+      <div class="modal-actions">
+        <button id="closeSettingsBtn" class="ctrl-btn primary">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
